@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101411">
+  <title>Listening Snapshot · Class Survey</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101411;
+      --panel: #181e1a;
+      --panel-raised: #202822;
+      --line: #2a342d;
+      --text: #f5f7f5;
+      --muted: #9daaa0;
+      --green: #1ed760;
+      --mint: #85f0b0;
+      --lime: #ccf35b;
+      --violet: #ad8cff;
+      --pink: #ff7ca8;
+      --blue: #70c9ff;
+      --radius: 22px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 86% 0%, rgba(30, 215, 96, .13), transparent 31rem),
+        radial-gradient(ellipse at 5% 29%, rgba(173, 140, 255, .08), transparent 27rem),
+        var(--bg);
+    }
+    button { font: inherit; }
+    .shell { max-width: 1240px; margin: 0 auto; padding: 34px 28px 52px; }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 42px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--text); font-weight: 750; letter-spacing: -.03em; }
+    .brand-mark {
+      display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%;
+      color: #0c180f; background: var(--green); box-shadow: 0 0 30px rgba(30,215,96,.19);
+    }
+    .brand-mark svg { width: 20px; height: 20px; }
+    .survey-pill { border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 8px 13px; font-size: 12px; }
+    .eyebrow { color: var(--mint); font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { margin: 10px 0 10px; font-size: clamp(38px, 6vw, 66px); line-height: .99; letter-spacing: -.065em; }
+    h1 span { color: var(--green); }
+    .intro { max-width: 720px; margin: 0; color: #bac4bc; font-size: 16px; line-height: 1.65; }
+    .notice {
+      display: flex; gap: 12px; align-items: flex-start; margin: 26px 0 24px; padding: 15px 17px;
+      border: 1px solid rgba(204,243,91,.23); border-radius: 15px; background: rgba(204,243,91,.065);
+      color: #dce5d2; font-size: 13px; line-height: 1.55;
+    }
+    .notice strong { color: #e7f6bd; }
+    .notice-icon { flex: 0 0 auto; color: var(--lime); font-size: 17px; line-height: 1.2; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 22px 0; }
+    .stat {
+      min-height: 142px; padding: 19px; border: 1px solid var(--line); border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255,255,255,.025), transparent 58%), var(--panel);
+    }
+    .stat-label { color: var(--muted); font-size: 12px; }
+    .stat-value { display: block; margin: 17px 0 5px; font-size: clamp(25px, 3vw, 36px); font-weight: 800; letter-spacing: -.055em; }
+    .stat-note { color: #87948a; font-size: 11px; line-height: 1.45; }
+    .green { color: var(--green); }
+    .violet { color: var(--violet); }
+    .pink { color: var(--pink); }
+    .blue { color: var(--blue); }
+
+    .grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(310px, .85fr); gap: 16px; align-items: stretch; }
+    .panel { min-width: 0; padding: 23px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(24,30,26,.94); }
+    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; margin-bottom: 17px; }
+    h2 { margin: 0; font-size: 19px; letter-spacing: -.035em; }
+    .panel-sub { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .segmented { display: inline-flex; flex: 0 0 auto; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: #111713; }
+    .segmented button {
+      border: 0; border-radius: 999px; padding: 7px 10px; color: var(--muted); background: transparent;
+      font-size: 11px; cursor: pointer; transition: background .18s ease, color .18s ease;
+    }
+    .segmented button[aria-pressed="true"] { color: #0b180f; background: var(--green); font-weight: 800; }
+    .chart-scroll { max-height: 560px; overflow: auto; padding: 1px 5px 1px 0; scrollbar-color: #39453c transparent; scrollbar-width: thin; }
+    .chart-list { display: grid; gap: 8px; }
+    .bar-row {
+      display: grid; grid-template-columns: 28px minmax(95px, 1fr) minmax(60px, 1.38fr) 28px;
+      gap: 9px; align-items: center; width: 100%; padding: 5px 6px; border: 1px solid transparent;
+      border-radius: 10px; color: var(--text); text-align: left; background: transparent; cursor: pointer;
+      transition: background .16s ease, border-color .16s ease, transform .16s ease;
+    }
+    .bar-row:hover, .bar-row:focus-visible, .bar-row.is-selected {
+      border-color: #34443a; background: #202a23; outline: none;
+    }
+    .bar-row:hover { transform: translateX(2px); }
+    .rank { color: #748077; font-size: 10px; text-align: center; }
+    .bar-name { overflow: hidden; color: #e8eee9; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .track { height: 9px; overflow: hidden; border-radius: 999px; background: #29332c; }
+    .fill { height: 100%; min-width: 3px; border-radius: inherit; background: linear-gradient(90deg, var(--green), #b8ef63); transition: width .35s ease, filter .18s ease; }
+    .bar-row:nth-child(4n+2) .fill { background: linear-gradient(90deg, #6edcf1, #7d9cff); }
+    .bar-row:nth-child(4n+3) .fill { background: linear-gradient(90deg, #bb88ff, #ff86c0); }
+    .bar-row:nth-child(4n) .fill { background: linear-gradient(90deg, #ff9a68, #f8d25c); }
+    .bar-row:hover .fill { filter: brightness(1.25); }
+    .bar-value { color: #dce6de; font-size: 11px; font-variant-numeric: tabular-nums; text-align: right; }
+    .selection-note { min-height: 38px; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .platform-list { display: grid; gap: 11px; padding: 10px 0 3px; }
+    .platform-row { grid-template-columns: minmax(92px, .85fr) minmax(70px, 1.3fr) 29px; }
+    .platform-row .bar-name { font-size: 13px; }
+    .platform-row .fill { background: linear-gradient(90deg, #1ed760, #8eea9b); }
+    .platform-row:nth-child(2) .fill { background: linear-gradient(90deg, #54a7ff, #83d9ff); }
+    .platform-row:nth-child(3) .fill { background: linear-gradient(90deg, #bd8cff, #f382c2); }
+    .platform-row:nth-child(4) .fill { background: linear-gradient(90deg, #ff995d, #f5d65a); }
+    .platform-row:nth-child(5) .fill { background: linear-gradient(90deg, #f3769b, #ffb789); }
+    .platform-note { margin: 15px 0 0; color: #829087; font-size: 11px; line-height: 1.55; }
+    .section-title { margin: 32px 0 13px; font-size: 15px; letter-spacing: -.02em; }
+    .insight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .insight { padding: 18px; border: 1px solid var(--line); border-radius: 17px; background: var(--panel); }
+    .insight-tag { margin-bottom: 10px; color: var(--mint); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .insight h3 { margin: 0 0 7px; font-size: 14px; }
+    .insight p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.58; }
+    .data-note { margin-top: 19px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 15px; color: #9eaaa1; background: #141a16; font-size: 11px; line-height: 1.65; }
+    .data-note strong { color: #dce5de; }
+    footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 23px; color: #768178; font-size: 10px; }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .chart-scroll { max-height: 470px; }
+    }
+    @media (max-width: 600px) {
+      .shell { padding: 22px 15px 34px; }
+      .topline { margin-bottom: 34px; }
+      .survey-pill { max-width: 145px; text-align: center; }
+      .stats { gap: 9px; }
+      .stat { min-height: 125px; padding: 15px; }
+      .stat-value { margin-top: 14px; font-size: 27px; }
+      .panel { padding: 17px 14px; border-radius: 18px; }
+      .panel-head { flex-direction: column; }
+      .bar-row { grid-template-columns: 23px minmax(88px, .9fr) minmax(45px, 1fr) 23px; gap: 7px; padding-right: 3px; padding-left: 3px; }
+      .bar-name { font-size: 11px; }
+      .insight-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topline">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 8.2c4.5-1.3 9.8-.8 14 1.5M6 12c3.7-1 8.2-.6 11.6 1.2M7 15.7c2.8-.7 6.1-.4 8.7.9" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+        </span>
+        <span>Listening Snapshot</span>
+      </div>
+      <span class="survey-pill">Class survey · Dec 17–18, 2026</span>
+    </header>
+
+    <section aria-labelledby="page-title">
+      <div class="eyebrow">The music edition</div>
+      <h1 id="page-title">What the class<br><span>listens to.</span></h1>
+      <p class="intro">A visual summary of the music-related answers in the survey. Artist totals count submitted favourite-artist mentions—they are not play counts or an individual listening-history export.</p>
+    </section>
+
+    <aside class="notice" role="note">
+      <span class="notice-icon" aria-hidden="true">ⓘ</span>
+      <span><strong>Read this as a class-survey dashboard.</strong> The CSV has 103 responses, not your personal streaming history. It doesn’t contain song play counts, genre or language selections, or listening minutes by artist.</span>
+    </aside>
+
+    <section class="stats" aria-label="Survey music highlights">
+      <article class="stat">
+        <span class="stat-label">Survey responses</span>
+        <strong class="stat-value">103</strong>
+        <span class="stat-note">Submitted in the survey window</span>
+      </article>
+      <article class="stat">
+        <span class="stat-label">Distinct artist labels</span>
+        <strong class="stat-value violet">47</strong>
+        <span class="stat-note">After clear spelling / case variants were combined</span>
+      </article>
+      <article class="stat">
+        <span class="stat-label">Most-mentioned favourite</span>
+        <strong class="stat-value green">Arijit Singh</strong>
+        <span class="stat-note">23 survey mentions · not number of plays</span>
+      </article>
+      <article class="stat">
+        <span class="stat-label">Reported Wrapped time</span>
+        <strong class="stat-value pink">377,720+</strong>
+        <span class="stat-note">Minutes across 69 answers · aggregate only</span>
+      </article>
+    </section>
+
+    <section class="grid" aria-label="Interactive survey charts">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Favourite artist mentions</h2>
+            <p class="panel-sub">Each mention is a survey answer, not an individual play. Select a row for its share.</p>
+          </div>
+          <div class="segmented" role="group" aria-label="Artist chart display">
+            <button type="button" id="top-toggle" aria-pressed="true">Top 10 ranks</button>
+            <button type="button" id="all-toggle" aria-pressed="false">All artists</button>
+          </div>
+        </div>
+        <div class="chart-scroll" id="artist-scroll">
+          <div class="chart-list" id="artist-chart" role="list" aria-label="Favourite artist mentions chart"></div>
+        </div>
+        <p class="selection-note" id="artist-detail" aria-live="polite"></p>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>How respondents listen</h2>
+            <p class="panel-sub">Number of respondents selecting each platform</p>
+          </div>
+        </div>
+        <div class="platform-list" id="platform-chart" role="list" aria-label="Listening platform selections chart"></div>
+        <p class="selection-note" id="platform-detail" aria-live="polite">Select a platform to see its share of all 103 responses.</p>
+        <p class="platform-note">Respondents could select multiple platforms, so these counts add up to more than the number of responses.</p>
+      </article>
+    </section>
+
+    <h2 class="section-title">What this dataset can—and can’t—tell you</h2>
+    <section class="insight-grid" aria-label="Survey insights and limitations">
+      <article class="insight">
+        <div class="insight-tag">Standout</div>
+        <h3>Arijit Singh leads the responses</h3>
+        <p>He received 23 mentions, versus 7 for Shreya Ghoshal. This makes him the clearest favourite in the submitted survey answers.</p>
+      </article>
+      <article class="insight">
+        <div class="insight-tag">Not collected</div>
+        <h3>Songs, genres &amp; languages</h3>
+        <p>There are no song titles or play counts, and no genre or language question. A top-songs list or genre ranking would be guesswork, so it isn’t shown.</p>
+      </article>
+      <article class="insight">
+        <div class="insight-tag">Not inferable</div>
+        <h3>“Hidden favourite” &amp; personality</h3>
+        <p>The survey can’t reveal listening habits someone hasn’t noticed, or support personality claims. It only records the answers and summary totals shown here.</p>
+      </article>
+    </section>
+
+    <div class="data-note">
+      <strong>Counting notes:</strong> 91 responses named a favourite; 12 left it blank. Clear variants such as “Shreya” / “Shreya Ghoshal” and “Anirudh” / “Anirudh Ravichandran” are combined. “Me” and “Many female singers” are excluded as non-specific. “ding ding” and “Anirudha shreya” are retained as entered because their intended artist identity is unclear. Wrapped time sums 69 nonblank answers; it includes one “6000+ mins” as a minimum of 6,000 and interprets “1 hour” as 60 minutes. These are aggregate respondent totals, not per-artist durations.
+    </div>
+    <footer>
+      <span>Source: Class survey.csv · 103 submissions</span>
+      <span>Self-contained dashboard · works offline in your browser</span>
+    </footer>
+  </main>
+
+  <script>
+    "use strict";
+    const artistData = [
+      { name: "Arijit Singh", count: 23 },
+      { name: "Shreya Ghoshal", count: 7 },
+      { name: "Anirudh Ravichander", count: 4 },
+      { name: "Lana Del Rey", count: 4 },
+      { name: "ding ding", count: 3 },
+      { name: "Arjun Janya", count: 2 },
+      { name: "Karan Aujla", count: 2 },
+      { name: "Kishore Kumar", count: 2 },
+      { name: "Sanjith Hegde", count: 2 },
+      { name: "Sid Sriram", count: 2 },
+      { name: "Sonu Nigam", count: 2 },
+      { name: "Sunidhi Chauhan", count: 2 },
+      { name: "Sushant KC", count: 2 },
+      { name: "A. R. Rahman", count: 1 },
+      { name: "Ado", count: 1 },
+      { name: "Anirudha shreya", count: 1 },
+      { name: "Anuv Jain", count: 1 },
+      { name: "Arnav Jain", count: 1 },
+      { name: "Arpit Bala", count: 1 },
+      { name: "Atif Aslam", count: 1 },
+      { name: "Chiva Choudhary", count: 1 },
+      { name: "Darshan Raval", count: 1 },
+      { name: "Drake", count: 1 },
+      { name: "Dua Lipa", count: 1 },
+      { name: "Ed Sheeran", count: 1 },
+      { name: "Eminem", count: 1 },
+      { name: "Jungkook", count: 1 },
+      { name: "Justin Bieber", count: 1 },
+      { name: "KK", count: 1 },
+      { name: "KR$NA", count: 1 },
+      { name: "Michael Jackson", count: 1 },
+      { name: "Mohammed Rafi", count: 1 },
+      { name: "Pawan Singh", count: 1 },
+      { name: "Prathvi Bhat", count: 1 },
+      { name: "Radiohead", count: 1 },
+      { name: "Raghu Dixit", count: 1 },
+      { name: "Rajesh Krishnan", count: 1 },
+      { name: "Saiabhyankkar", count: 1 },
+      { name: "Selena Gomez", count: 1 },
+      { name: "Shankar Mahadevan", count: 1 },
+      { name: "Taylor Swift", count: 1 },
+      { name: "The Weeknd", count: 1 },
+      { name: "Tyler Swift", count: 1 },
+      { name: "Vasuki Vaibhav", count: 1 },
+      { name: "Vijay Prakash", count: 1 },
+      { name: "Yo Yo Honey Singh", count: 1 },
+      { name: "SPB", count: 1 }
+    ];
+    const platformData = [
+      { name: "Spotify", count: 75 },
+      { name: "YouTube Music", count: 30 },
+      { name: "Other", count: 10 },
+      { name: "Apple Music", count: 6 },
+      { name: "Amazon Music", count: 2 }
+    ];
+    const responseCount = 103;
+    const artistMentionCount = 91;
+    let showAllArtists = false;
+    let selectedArtist = null;
+    let selectedPlatform = null;
+
+    const artistChart = document.getElementById("artist-chart");
+    const artistDetail = document.getElementById("artist-detail");
+    const platformChart = document.getElementById("platform-chart");
+    const platformDetail = document.getElementById("platform-detail");
+    const topToggle = document.getElementById("top-toggle");
+    const allToggle = document.getElementById("all-toggle");
+
+    function artistRank(index, data) {
+      if (index === 0 || data[index].count !== data[index - 1].count) return index + 1;
+      let first = index - 1;
+      while (first > 0 && data[first - 1].count === data[index].count) first -= 1;
+      return first + 1;
+    }
+
+    function artistsToShow() {
+      if (showAllArtists) return artistData;
+      const top = artistData.slice(0, 10);
+      const cutoff = top[top.length - 1].count;
+      let index = 10;
+      while (index < artistData.length && artistData[index].count === cutoff) {
+        top.push(artistData[index]);
+        index += 1;
+      }
+      return top;
+    }
+
+    function renderArtists() {
+      const visible = artistsToShow();
+      const maximum = Math.max(...visible.map(item => item.count));
+      artistChart.replaceChildren();
+      visible.forEach((item, index) => {
+        const row = document.createElement("button");
+        const percent = (item.count / artistMentionCount * 100).toFixed(1);
+        row.type = "button";
+        row.className = "bar-row" + (selectedArtist === item.name ? " is-selected" : "");
+        row.setAttribute("role", "listitem");
+        row.setAttribute("aria-label", `Rank ${artistRank(index, visible)}, ${item.name}, ${item.count} mentions, ${percent} percent`);
+        row.title = `${item.name}: ${item.count} of ${artistMentionCount} artist mentions (${percent}%)`;
+        row.innerHTML = `<span class="rank">#${artistRank(index, visible)}</span>
+          <span class="bar-name"></span>
+          <span class="track" aria-hidden="true"><span class="fill" style="display:block;width:${item.count / maximum * 100}%"></span></span>
+          <span class="bar-value">${item.count}</span>`;
+        row.querySelector(".bar-name").textContent = item.name;
+        row.addEventListener("click", () => {
+          selectedArtist = selectedArtist === item.name ? null : item.name;
+          renderArtists();
+          if (selectedArtist) {
+            const share = (item.count / artistMentionCount * 100).toFixed(1);
+            artistDetail.textContent = `${item.name}: ${item.count} of ${artistMentionCount} named artist mentions (${share}%). These are survey responses, not stream counts.`;
+          } else {
+            artistDetail.textContent = "Select an artist to see its share of the 91 named artist mentions.";
+          }
+        });
+        artistChart.appendChild(row);
+      });
+      if (!selectedArtist) artistDetail.textContent = `Showing ${visible.length} artist labels. Tied artists are included together; bar lengths scale to this view.`;
+    }
+
+    function renderPlatforms() {
+      const max = Math.max(...platformData.map(item => item.count));
+      platformChart.replaceChildren();
+      platformData.forEach(item => {
+        const row = document.createElement("button");
+        const percent = (item.count / responseCount * 100).toFixed(1);
+        row.type = "button";
+        row.className = "bar-row platform-row" + (selectedPlatform === item.name ? " is-selected" : "");
+        row.setAttribute("role", "listitem");
+        row.setAttribute("aria-label", `${item.name}, selected by ${item.count} of ${responseCount} respondents, ${percent} percent`);
+        row.title = `${item.name}: ${item.count} of ${responseCount} respondents (${percent}%)`;
+        row.innerHTML = `<span class="bar-name"></span>
+          <span class="track" aria-hidden="true"><span class="fill" style="display:block;width:${item.count / max * 100}%"></span></span>
+          <span class="bar-value">${item.count}</span>`;
+        row.querySelector(".bar-name").textContent = item.name;
+        row.addEventListener("click", () => {
+          selectedPlatform = selectedPlatform === item.name ? null : item.name;
+          renderPlatforms();
+          if (selectedPlatform) {
+            platformDetail.textContent = `${item.name} was selected by ${item.count} of ${responseCount} respondents (${percent}%). Multiple platform selections were allowed.`;
+          } else {
+            platformDetail.textContent = "Select a platform to see its share of all 103 responses.";
+          }
+        });
+        platformChart.appendChild(row);
+      });
+    }
+
+    topToggle.addEventListener("click", () => {
+      showAllArtists = false;
+      topToggle.setAttribute("aria-pressed", "true");
+      allToggle.setAttribute("aria-pressed", "false");
+      renderArtists();
+      document.getElementById("artist-scroll").scrollTop = 0;
+    });
+    allToggle.addEventListener("click", () => {
+      showAllArtists = true;
+      allToggle.setAttribute("aria-pressed", "true");
+      topToggle.setAttribute("aria-pressed", "false");
+      renderArtists();
+      document.getElementById("artist-scroll").scrollTop = 0;
+    });
+
+    renderArtists();
+    renderPlatforms();
+  </script>
+</body>
+</html>
